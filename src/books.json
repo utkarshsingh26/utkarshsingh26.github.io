@@ -99,7 +99,7 @@
     "title": "Words of Radiance",
     "author": "Brandon Sanderson",
     "shelf": "Cosmere",
-    "rating": 4,
+    "rating": null,
     "status": "reading",
     "cover": "https://mpd-biblio-covers.imgix.net/9780765326362.jpg?w=900&dpr=2",
     "thoughts": "pg. 337 / 1080 — Prologue was solid!"
@@ -174,8 +174,8 @@
     "author": "John Scalzi",
     "shelf": "Sci-Fi",
     "status": "reading",
-    "thoughts": "",
-    "rating": 4
+    "thoughts": "pg. 102/279 - mostly good but one exchange had me actually LOLing",
+    "rating": null
   },
   {
     "title": "Protocols",
@@ -184,6 +184,6 @@
     "shelf": "Nonfiction",
     "status": "reading",
     "thoughts": "",
-    "rating": 4
+    "rating": null
   }
 ]
