@@ -142,7 +142,9 @@
     "shelf": "On my TBR",
     "rating": null,
     "cover": "https://mpd-biblio-covers.imgix.net/9780765382030.jpg?w=900&dpr=2",
-    "thoughts": "TBR"
+    "thoughts": "TBR",
+    "goal2027": 3,
+    "photo": ""
   },
   {
     "title": "The Dark Forest",
@@ -150,7 +152,9 @@
     "shelf": "On my TBR",
     "rating": null,
     "cover": "https://mpd-biblio-covers.imgix.net/9780765386694.jpg?w=900&dpr=2",
-    "thoughts": "TBR"
+    "thoughts": "TBR",
+    "goal2027": 4,
+    "photo": ""
   },
   {
     "title": "Death's End",
@@ -158,15 +162,9 @@
     "shelf": "On my TBR",
     "rating": null,
     "cover": "https://mpd-biblio-covers.imgix.net/9780765386632.jpg?w=900&dpr=2",
-    "thoughts": "TBR"
-  },
-  {
-    "title": "Yumi and the Nightmare Painter",
-    "author": "Brandon Sanderson",
-    "shelf": "On my TBR",
-    "rating": null,
-    "cover": "https://mpd-biblio-covers.imgix.net/9781250899699.jpg?w=900&dpr=2",
-    "thoughts": "TBR"
+    "thoughts": "TBR",
+    "goal2027": 5,
+    "photo": ""
   },
   {
     "title": "Starter Villain",
@@ -175,7 +173,9 @@
     "shelf": "Sci-Fi",
     "status": "reading",
     "thoughts": "pg. 145/279 - mostly good and one exchange had me actually LOLing",
-    "rating": null
+    "rating": null,
+    "goal2027": 1,
+    "photo": ""
   },
   {
     "title": "Protocols",
@@ -184,6 +184,8 @@
     "shelf": "Nonfiction",
     "status": "reading",
     "thoughts": "",
-    "rating": null
+    "rating": null,
+    "goal2027": 2,
+    "photo": ""
   }
 ]

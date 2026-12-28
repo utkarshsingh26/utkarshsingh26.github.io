@@ -7,6 +7,7 @@ import './style.css'
 import './library.css'
 import Header from './Header'
 import books from './books.json'
+import {Bookmark, BookOpen, Camera, CheckCircle2, CircleDashed} from 'lucide-react'
 
 const colors=['#203957','#903e32','#306054','#553954','#cb8d36','#294f78','#693432','#283638','#405a9e','#29766c','#79343d','#68472f','#233e69','#944c34','#36364d','#2f6058']
 const marks=[Moon,Sun,Mountain,Sparkles,Compass,Feather,Flower2]
@@ -37,9 +38,56 @@ function Spine({book,onClick}){
  </button>
 }
 
+const goalBooks=books.filter(b=>b.goal2027).sort((a,b)=>a.goal2027-b.goal2027)
+const target=10
+const finished=goalBooks.filter(b=>status(b)==='Read').length
+
+function Badge({book}){
+ const state=status(book)
+ const Icon={Read:CheckCircle2,Reading:BookOpen,TBR:CircleDashed}[state]
+ return <span className={'badge '+state}><Icon size={15}/>
+   {{Read:'Read',Reading:'Currently reading',TBR:'To read'}[state]}
+ </span>
+}
+
+function Cover({book}){
+ const [failed,setFailed]=useState(false)
+ return failed||!book.cover ? <div className="binding">{title(book)}</div> :
+   <img src={book.cover} alt="" onError={()=>setFailed(true)}/>
+}
+
+function Goal(){
+ const panel=useRef()
+ const [index,setIndex]=useState(null)
+ return <>
+ <button className="goalLink" aria-haspopup="dialog" onClick={()=>panel.current.showModal()}>
+   <Bookmark size={24}/><span>My 2027 reading goal
+   <small>{finished} of {target} read <progress value={finished} max={target}/></small></span>
+   <ArrowRight size={18}/>
+ </button>
+ <dialog ref={panel} className="goalPanel" aria-labelledby="goalTitle"
+   onClick={e=>{if(e.target===panel.current)panel.current.close()}}>
+   <div className="paper">
+     <button className="close" aria-label="Close goal" onClick={()=>panel.current.close()}><X/></button>
+     <h2 id="goalTitle">My 2027 reading goal</h2>
+     <div className="tally">{finished} of {target} read · {goalBooks.length} picked</div>
+     <div className="picks">
+       {goalBooks.map((book,i)=><button key={book.title} onClick={()=>setIndex(i)}>
+         <Cover book={book}/><strong>{title(book)}</strong><Badge book={book}/>
+       </button>)}
+       {Array.from({length:Math.max(0,target-goalBooks.length)},(_,i)=>
+         <div className="vacant" key={i}>{String(goalBooks.length+i+1).padStart(2,'0')}<small>Open spot</small></div>)}
+     </div>
+   </div>
+   {index!==null&&<Details key={index} book={goalBooks[index]} close={()=>setIndex(null)}
+     move={d=>setIndex((index+d+goalBooks.length)%goalBooks.length)}/>}
+ </dialog>
+ </>
+}
+
 function Details({book,move,close}){
  const dialog=useRef()
- const [broken,setBroken]=useState(false)
+ const [photoFailed,setPhotoFailed]=useState(false)
  useEffect(()=>{dialog.current.showModal()},[])
  return <dialog ref={dialog} aria-labelledby="title" onClose={close}
  onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}
@@ -50,14 +98,19 @@ function Details({book,move,close}){
  <div className="paper">
  <button className="close" aria-label="Close book" onClick={()=>dialog.current.close()}><X/></button>
  <div className="details" aria-live="polite">
- {broken||!book.cover?<div className="binding">{title(book)}</div>:<img src={book.cover} alt="" onError={()=>setBroken(true)}/>}
- <div><small>{status(book)}{book.shelf!=='On my TBR' && ' · '+book.shelf}</small>
+ <Cover book={book}/>
+ <div><Badge book={book}/>{book.shelf!=='On my TBR'&&<small> · {book.shelf}</small>}
  <h2 id="title">{title(book)}</h2>{book.author}
  <div className="score">
    {book.rating == null ? <span role="img" aria-label="Unrated">☆☆☆☆☆</span> :
      <><span aria-hidden="true">{"★".repeat(Math.floor(book.rating))}{"☆".repeat(5-Math.floor(book.rating))}</span> {book.rating} / 5</>}
  </div>
  <h3>My thoughts</h3><p>{!book.thoughts||book.thoughts==='TBR'?'No notes yet.':book.thoughts}</p></div></div>
+ {book.goal2027&&<div className="memory">
+   {book.photo&&!photoFailed?<img src={book.photo} alt={'Utkarsh reading '+title(book)} onError={()=>setPhotoFailed(true)}/>:
+    <div><Camera size={28}/></div>}
+   {book.photo&&!photoFailed?'Reading in 2027':'Photo to come'}
+ </div>}
  <div className="controls"><button aria-label="Previous book" onClick={()=>move(-1)}><ArrowLeft/></button>
 
  <button aria-label="Next book" onClick={()=>move(1)}><ArrowRight/></button></div>
@@ -74,11 +127,13 @@ function Library(){
  return <div id="top"><Header home="/"/>
  <main className="library">
  <div className="intro"><h1>My <em>bookshelf.</em></h1>
- <div className="hint">Pick a spine to see my notes
- <svg viewBox="0 0 95 62" aria-hidden="true"><path d="M4 5C62 1 80 40 53 35S76 -4 85 55L71 44M85 55L92 39"/></svg></div></div>
+ <Goal/></div>
  <div className="tools"><div>{['All books',...shelves].map(f=>
  <button key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}{f==='All books'?' · '+books.length:''}</button>)}</div>
- <label><Search size={18}/><input type="search" aria-label="Search books" placeholder="Title, author or shelf" value={query} onChange={e=>setQuery(e.target.value)}/></label></div>
+ <label><Search size={18}/><input type="search" aria-label="Search books" placeholder="Title, author or shelf" value={query} onChange={e=>setQuery(e.target.value)}/></label>
+ <aside className="hint">Pick a spine to see my notes
+ <svg viewBox="0 0 95 62" aria-hidden="true"><path d="M4 57C62 61 80 22 53 27S76 66 85 7L71 18M85 7L92 23"/></svg></aside>
+ </div>
  {!matches.length&&<p>No matching books. <button onClick={()=>{setFilter('All books');setQuery('')}}>Show all books</button></p>}
  {groups.map(({name,items})=>
  <div className="collection" key={name}>

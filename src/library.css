@@ -2,8 +2,10 @@
 .library button{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:8px}
 .intro,.tools,.tools label,.controls{display:flex;align-items:center}
 .intro h1{font-size:clamp(42px,7vw,82px);margin:0}
-.hint{font:600 26px Caveat;color:var(--blue);transform:rotate(-5deg);margin-left:7%;position:relative}
-.hint svg{width:78px;position:absolute;left:102%;top:14px;stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round}
+.tools{position:relative}
+.hint{font:600 26px Caveat;color:var(--blue);transform:rotate(-4deg);transform-origin:right center;position:absolute;right:140px;top:calc(100% + 34px);pointer-events:none}
+.hint svg{width:78px;position:absolute;left:102%;bottom:10px;stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tools+p{margin-top:80px}
 .tools,.controls{justify-content:space-between;margin-top:34px}
 .tools button,.tools label{border-radius:24px;border:1px solid #cccac0;padding:10px 18px;font-size:14px;font-weight:550;background:#faf9f3}
 .tools button{margin-right:8px}
@@ -40,11 +42,12 @@ dialog::backdrop{background:#13182980;backdrop-filter:blur(4px)}
 .score{margin-top:14px;color:#885219;font-weight:bold}
 .controls{padding-top:15px;border-top:1px solid var(--line);font-size:14px}
 .library button:not(.spine):hover{color:var(--blue);background:#e2e9ff}
-@media(max-width:1050px){.plant{display:none}.shelf{padding:0 3%}.hint{font-size:21px;margin-left:4%}}
+@media(max-width:1050px){.plant{display:none}.shelf{padding:0 3%}.hint{top:calc(100% + 41px);font-size:21px}}
 @media(max-width:850px){
 .tools,.intro{align-items:flex-start;flex-direction:column;gap:14px}
-.hint{margin:0;transform:rotate(-2deg)}
-.hint svg{width:54px;top:2px}
+.hint{top:calc(100% + 28px);right:24%;transform:rotate(-2deg);font-size:clamp(18px,5vw,21px)}
+.hint svg{width:54px}
+.tools+.collection{margin-top:76px}
 .tools{margin-top:24px}
 .tools label,.tools input{width:100%}
 .tools button{padding:9px 10px;font-size:13px;margin:0}
@@ -77,3 +80,23 @@ dialog::backdrop{background:#13182980;backdrop-filter:blur(4px)}
  .collection .shelf{padding:0 32px 0 12px}
  .collection .spine{width:60px}
 }
+.intro{justify-content:space-between}
+.library .goalLink{gap:14px;background:#fffdf5;border:1px solid #d5d5ca;box-shadow:0 4px 10px #3027190b;border-radius:15px;padding:14px 18px;color:var(--blue);font:600 25px Caveat;text-align:left}
+.goalLink small{display:flex;align-items:center;gap:10px;font:500 13px 'DM Sans Variable';margin-top:4px}
+.goalLink progress{width:90px;height:8px;accent-color:var(--blue)}
+.goalPanel{width:min(94%,960px)}
+.goalPanel h2{margin:0;font-size:clamp(30px,4vw,46px)}
+.tally{color:var(--blue);font:600 24px Caveat;margin:6px 0 22px}
+.picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 10px;margin-bottom:12px}
+.picks button,.vacant{flex-direction:column;gap:10px;border-radius:10px}
+.picks img,.picks .binding{width:90%;aspect-ratio:2/3;object-fit:cover;box-shadow:2px 5px 9px #35271133;border-radius:3px 6px 6px 3px;font-size:16px;padding:0}
+.picks strong{font-size:15px;line-height:1.2;margin-bottom:auto}
+.vacant{display:flex;align-items:center;justify-content:center;color:#77796e;font:600 26px Caveat;border:1px dashed #b9b7a9;padding:20px 0}
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:18px;padding:5px 8px;font:600 12px 'DM Sans Variable';background:#eceef5;color:#515b70}
+.badge.Read{color:#16653e;background:#def2e6}
+.badge.Reading{color:#964407;background:#ffe8c9}
+.memory{position:relative;background:white;padding:10px;width:165px;margin:30px auto 0;box-shadow:1px 3px 12px #382c182b;transform:rotate(4deg);text-align:center;color:var(--blue);font:600 21px Caveat}
+.memory:before{content:'';position:absolute;top:-9px;left:26%;width:48%;height:22px;background:#edd8a8cc;transform:rotate(-9deg)}
+.memory div,.memory img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:5px;display:grid;place-items:center;background:#f2f0e9;color:#888577}
+@media(max-width:940px){.picks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.picks{grid-template-columns:repeat(2,minmax(0,1fr))}.picks button{padding:3px}.badge{font-size:11px}.picks .binding{font-size:14px}.library .goalLink{font-size:22px;gap:9px}}
